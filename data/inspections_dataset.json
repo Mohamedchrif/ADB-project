@@ -1,0 +1,312 @@
+[
+  {
+    "inspection_id": "INSP-2026-001",
+    "vehicle": {
+      "plate": "00412-121-16",
+      "brand": "Renault",
+      "model": "Clio 5",
+      "year": 2022
+    },
+    "workshop": {
+      "name": "Atelier Hydra Auto",
+      "city": "Algiers"
+    },
+    "damages": [
+      {
+        "part": "front_bumper",
+        "type": "dent",
+        "severity": "moderate",
+        "cost": 320.0,
+        "status": "completed"
+      },
+      {
+        "part": "left_headlight",
+        "type": "crack",
+        "severity": "major",
+        "cost": 480.0,
+        "status": "completed"
+      }
+    ],
+    "created_at": "2026-10-04T09:15:00Z",
+    "status": "completed"
+  },
+  {
+    "inspection_id": "INSP-2026-002",
+    "vehicle": {
+      "plate": "01894-119-31",
+      "brand": "Peugeot",
+      "model": "208",
+      "year": 2021
+    },
+    "workshop": {
+      "name": "Garage Es-Senia Express",
+      "city": "Oran"
+    },
+    "damages": [
+      {
+        "part": "rear_door_right",
+        "type": "scratch",
+        "severity": "minor",
+        "cost": 150.0,
+        "status": "completed"
+      },
+      {
+        "part": "side_mirror_right",
+        "type": "broken",
+        "severity": "moderate",
+        "cost": 210.0,
+        "status": "completed"
+      }
+    ],
+    "created_at": "2026-10-08T14:30:00Z",
+    "status": "completed"
+  },
+  {
+    "inspection_id": "INSP-2026-003",
+    "vehicle": {
+      "plate": "02751-123-25",
+      "brand": "Volkswagen",
+      "model": "Golf 8",
+      "year": 2023
+    },
+    "workshop": {
+      "name": "Cirta Carrosserie Pro",
+      "city": "Constantine"
+    },
+    "damages": [
+      {
+        "part": "windshield",
+        "type": "crack",
+        "severity": "major",
+        "cost": 550.0,
+        "status": "completed"
+      },
+      {
+        "part": "hood",
+        "type": "dent",
+        "severity": "moderate",
+        "cost": 390.0,
+        "status": "completed"
+      }
+    ],
+    "created_at": "2026-10-12T11:00:00Z",
+    "status": "completed"
+  },
+  {
+    "inspection_id": "INSP-2026-004",
+    "vehicle": {
+      "plate": "03120-120-16",
+      "brand": "Hyundai",
+      "model": "i20",
+      "year": 2020
+    },
+    "workshop": {
+      "name": "Bab Ezzouar Motors",
+      "city": "Algiers"
+    },
+    "damages": [
+      {
+        "part": "rear_bumper",
+        "type": "scratch",
+        "severity": "minor",
+        "cost": 180.0,
+        "status": "completed"
+      },
+      {
+        "part": "trunk_lid",
+        "type": "dent",
+        "severity": "moderate",
+        "cost": 340.0,
+        "status": "completed"
+      }
+    ],
+    "created_at": "2026-10-18T16:45:00Z",
+    "status": "completed"
+  },
+  {
+    "inspection_id": "INSP-2026-005",
+    "vehicle": {
+      "plate": "00987-122-31",
+      "brand": "Dacia",
+      "model": "Sandero Stepway",
+      "year": 2022
+    },
+    "workshop": {
+      "name": "Oran Auto Service",
+      "city": "Oran"
+    },
+    "damages": [
+      {
+        "part": "front_fender_left",
+        "type": "dent",
+        "severity": "major",
+        "cost": 420.0,
+        "status": "completed"
+      },
+      {
+        "part": "front_wheel_rim",
+        "type": "bent",
+        "severity": "moderate",
+        "cost": 260.0,
+        "status": "in_progress"
+      }
+    ],
+    "created_at": "2026-10-25T10:20:00Z",
+    "status": "in_progress"
+  },
+  {
+    "inspection_id": "INSP-2026-006",
+    "vehicle": {
+      "plate": "04512-124-16",
+      "brand": "Toyota",
+      "model": "Yaris",
+      "year": 2024
+    },
+    "workshop": {
+      "name": "Atelier Hydra Auto",
+      "city": "Algiers"
+    },
+    "damages": [
+      {
+        "part": "front_door_left",
+        "type": "scratch",
+        "severity": "minor",
+        "cost": 165.0,
+        "status": "completed"
+      },
+      {
+        "part": "front_bumper",
+        "type": "crack",
+        "severity": "major",
+        "cost": 510.0,
+        "status": "completed"
+      }
+    ],
+    "created_at": "2026-11-02T08:50:00Z",
+    "status": "completed"
+  },
+  {
+    "inspection_id": "INSP-2026-007",
+    "vehicle": {
+      "plate": "05233-118-25",
+      "brand": "Seat",
+      "model": "Ibiza",
+      "year": 2019
+    },
+    "workshop": {
+      "name": "Cirta Carrosserie Pro",
+      "city": "Constantine"
+    },
+    "damages": [
+      {
+        "part": "rear_quarter_panel",
+        "type": "dent",
+        "severity": "major",
+        "cost": 610.0,
+        "status": "pending"
+      },
+      {
+        "part": "taillight_right",
+        "type": "broken",
+        "severity": "moderate",
+        "cost": 230.0,
+        "status": "pending"
+      }
+    ],
+    "created_at": "2026-11-09T13:10:00Z",
+    "status": "pending"
+  },
+  {
+    "inspection_id": "INSP-2026-008",
+    "vehicle": {
+      "plate": "06318-121-31",
+      "brand": "Kia",
+      "model": "Picanto",
+      "year": 2021
+    },
+    "workshop": {
+      "name": "Garage Es-Senia Express",
+      "city": "Oran"
+    },
+    "damages": [
+      {
+        "part": "roof",
+        "type": "dent",
+        "severity": "minor",
+        "cost": 275.0,
+        "status": "completed"
+      },
+      {
+        "part": "rear_door_left",
+        "type": "scratch",
+        "severity": "minor",
+        "cost": 140.0,
+        "status": "completed"
+      }
+    ],
+    "created_at": "2026-11-14T15:05:00Z",
+    "status": "completed"
+  },
+  {
+    "inspection_id": "INSP-2026-009",
+    "vehicle": {
+      "plate": "07401-123-16",
+      "brand": "Peugeot",
+      "model": "3008",
+      "year": 2023
+    },
+    "workshop": {
+      "name": "Bab Ezzouar Motors",
+      "city": "Algiers"
+    },
+    "damages": [
+      {
+        "part": "windshield",
+        "type": "crack",
+        "severity": "major",
+        "cost": 640.0,
+        "status": "completed"
+      },
+      {
+        "part": "front_bumper",
+        "type": "dent",
+        "severity": "moderate",
+        "cost": 360.0,
+        "status": "in_progress"
+      }
+    ],
+    "created_at": "2026-11-20T11:40:00Z",
+    "status": "in_progress"
+  },
+  {
+    "inspection_id": "INSP-2026-010",
+    "vehicle": {
+      "plate": "08190-122-25",
+      "brand": "Renault",
+      "model": "Megane 4",
+      "year": 2022
+    },
+    "workshop": {
+      "name": "Constantine Diagnostic Auto",
+      "city": "Constantine"
+    },
+    "damages": [
+      {
+        "part": "front_door_right",
+        "type": "scratch",
+        "severity": "minor",
+        "cost": 195.0,
+        "status": "completed"
+      },
+      {
+        "part": "side_mirror_left",
+        "type": "broken",
+        "severity": "moderate",
+        "cost": 245.0,
+        "status": "completed"
+      }
+    ],
+    "created_at": "2026-11-28T09:55:00Z",
+    "status": "completed"
+  }
+]

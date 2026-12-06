@@ -1,0 +1,10 @@
+# Environment secrets (never commit Atlas credentials)
+env/atlas-credentials.env
+*.env
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/

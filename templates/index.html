@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vehicle Damage &amp; Repair Tracking — MongoDB Atlas</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --border: #dfe4ec;
+      --text: #1b2430;
+      --muted: #5c6878;
+      --primary: #0f766e;
+      --primary-hover: #0d5e58;
+      --danger: #b91c1c;
+      --danger-hover: #991b1b;
+      --header-bg: #0f172a;
+      --ok-bg: #dcfce7;
+      --ok-fg: #166534;
+      --prog-bg: #fef3c7;
+      --prog-fg: #92400e;
+      --pend-bg: #e2e8f0;
+      --pend-fg: #334155;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    header {
+      background: var(--header-bg);
+      color: #f8fafc;
+      padding: 18px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 600;
+    }
+    header .subtitle {
+      margin: 4px 0 0;
+      font-size: 0.88rem;
+      color: #94a3b8;
+    }
+    .meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .meta-pill {
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #e2e8f0;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+    .meta-pill strong { color: #34d399; }
+
+    main {
+      max-width: 1280px;
+      margin: 22px auto 48px;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .flash {
+      padding: 11px 16px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+    .flash.success { background: var(--ok-bg); color: var(--ok-fg); border: 1px solid #86efac; }
+    .flash.error { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+    }
+    .kpi-label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 1.45rem; font-weight: 700; margin-top: 4px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .card-header h2 {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 600;
+    }
+    .hint {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th, td {
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f8fafc;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+    }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: lowercase;
+    }
+    .badge-completed { background: var(--ok-bg); color: var(--ok-fg); }
+    .badge-in_progress { background: var(--prog-bg); color: var(--prog-fg); }
+    .badge-pending { background: var(--pend-bg); color: var(--pend-fg); }
+
+    .damage-list {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 0.84rem;
+    }
+    .damage-list li { margin-bottom: 3px; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+    }
+    label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    input, select {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .damages-section {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+    .damage-row {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 0.9fr 1fr auto;
+      gap: 8px;
+      align-items: end;
+      margin-bottom: 8px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 7px 13px;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary { background: #e2e8f0; color: #1e293b; }
+    .btn-secondary:hover { background: #cbd5e1; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover { background: var(--danger-hover); }
+    .btn-sm { padding: 5px 10px; font-size: 0.8rem; }
+
+    .inline-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: nowrap;
+    }
+    .inline-actions select { width: auto; min-width: 112px; padding: 5px 8px; font-size: 0.82rem; }
+    .filter-form {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .filter-form select { width: auto; min-width: 160px; }
+
+    @media (max-width: 780px) {
+      .damage-row { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Vehicle Damage &amp; Repair Tracking</h1>
+      <p class="subtitle">MongoDB Atlas Live Demo &mdash; CRUD &amp; Aggregation Pipeline</p>
+    </div>
+    <div class="meta-badges">
+      <span class="meta-pill">Namespace: <strong>{{ db_name }}.{{ collection_name }}</strong></span>
+      <span class="meta-pill">Query &amp; Render: <strong>{{ "%.2f"|format(elapsed_ms) }} ms</strong></span>
+    </div>
+  </header>
+
+  <main>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {% if error_message %}
+      <div class="flash error">{{ error_message }}</div>
+    {% endif %}
+
+    <!-- KPI Strip -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Inspections Shown</div>
+        <div class="kpi-value">{{ inspections|length }}</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Completed Inspections</div>
+        <div class="kpi-value">{{ completed_count }}</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Total Repair Cost (Shown)</div>
+        <div class="kpi-value">{{ "%.2f"|format(total_portfolio_cost) }}</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Active City Filter</div>
+        <div class="kpi-value">{{ selected_city if selected_city else "All Cities" }}</div>
+      </div>
+    </section>
+
+    <!-- Aggregation Summary Table -->
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h2>Completed Inspections Summary by City &amp; Damage Type</h2>
+          <span class="hint">MongoDB Aggregation: <code>$match (status: "completed") &rarr; $unwind ($damages) &rarr; $group &rarr; $sort</code></span>
+        </div>
+      </div>
+      {% if aggregation_rows %}
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>City</th>
+              <th>Damage Type</th>
+              <th class="num">Damage Count</th>
+              <th class="num">Total Cost</th>
+              <th class="num">Average Cost</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in aggregation_rows %}
+            <tr>
+              <td><strong>{{ row.city }}</strong></td>
+              <td>{{ row.damage_type }}</td>
+              <td class="num">{{ row.count }}</td>
+              <td class="num">{{ "%.2f"|format(row.total_cost) }}</td>
+              <td class="num">{{ "%.2f"|format(row.avg_cost) }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+        <p class="hint">No completed inspection damages found for aggregation.</p>
+      {% endif %}
+    </section>
+
+    <!-- Add New Inspection Form -->
+    <section class="card">
+      <div class="card-header">
+        <h2>Add New Inspection (<code>insert_one</code>)</h2>
+        <span class="hint">Inserts a document with nested <code>vehicle</code>, <code>workshop</code>, and <code>damages[]</code></span>
+      </div>
+      <form method="post" action="{{ url_for('add_inspection') }}">
+        <input type="hidden" name="current_city" value="{{ selected_city }}" />
+        <div class="form-grid">
+          <div>
+            <label for="inspection_id">Inspection ID</label>
+            <input id="inspection_id" name="inspection_id" type="text" value="{{ suggested_id }}" required />
+          </div>
+          <div>
+            <label for="plate">License Plate</label>
+            <input id="plate" name="plate" type="text" placeholder="09912-124-16" required />
+          </div>
+          <div>
+            <label for="brand">Brand</label>
+            <input id="brand" name="brand" type="text" placeholder="Renault" required />
+          </div>
+          <div>
+            <label for="model">Model</label>
+            <input id="model" name="model" type="text" placeholder="Clio 5" required />
+          </div>
+          <div>
+            <label for="year">Year</label>
+            <input id="year" name="year" type="number" min="1950" max="2100" value="2023" required />
+          </div>
+          <div>
+            <label for="workshop_name">Workshop Name</label>
+            <input id="workshop_name" name="workshop_name" type="text" placeholder="Atelier Hydra Auto" required />
+          </div>
+          <div>
+            <label for="workshop_city">Workshop City</label>
+            <input id="workshop_city" name="workshop_city" type="text" placeholder="Algiers" required />
+          </div>
+          <div>
+            <label for="status">Inspection Status</label>
+            <select id="status" name="status">
+              {% for st in valid_statuses %}
+                <option value="{{ st }}">{{ st }}</option>
+              {% endfor %}
+            </select>
+          </div>
+        </div>
+
+        <div class="damages-section">
+          <div class="card-header" style="margin-bottom:8px;">
+            <span class="hint"><strong>Damages Array</strong></span>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="addDamageRow()">+ Add Damage Item</button>
+          </div>
+          <div id="damages-container">
+            <div class="damage-row">
+              <div>
+                <label>Part</label>
+                <input name="damage_part[]" type="text" placeholder="front_bumper" required />
+              </div>
+              <div>
+                <label>Type</label>
+                <input name="damage_type[]" type="text" placeholder="dent" value="dent" required />
+              </div>
+              <div>
+                <label>Severity</label>
+                <select name="damage_severity[]">
+                  <option value="minor">minor</option>
+                  <option value="moderate" selected>moderate</option>
+                  <option value="major">major</option>
+                </select>
+              </div>
+              <div>
+                <label>Cost</label>
+                <input name="damage_cost[]" type="number" step="0.01" min="0" value="250" required />
+              </div>
+              <div>
+                <label>Item Status</label>
+                <select name="damage_status[]">
+                  {% for st in valid_statuses %}
+                    <option value="{{ st }}">{{ st }}</option>
+                  {% endfor %}
+                </select>
+              </div>
+              <div>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="removeDamageRow(this)">Remove</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:12px;">
+          <button type="submit" class="btn btn-primary">Insert Inspection</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Filterable Inspections Table -->
+    <section class="card">
+      <div class="card-header">
+        <h2>Vehicle Inspections (<code>find</code> / <code>update_one</code> / <code>delete_one</code>)</h2>
+        <form class="filter-form" method="get" action="{{ url_for('index') }}">
+          <label for="city-filter" style="margin:0;">Filter by City:</label>
+          <select id="city-filter" name="city" onchange="this.form.submit()">
+            <option value="">All Cities</option>
+            {% for city in cities %}
+              <option value="{{ city }}" {% if city == selected_city %}selected{% endif %}>{{ city }}</option>
+            {% endfor %}
+          </select>
+          {% if selected_city %}
+            <a class="btn btn-secondary btn-sm" href="{{ url_for('index') }}">Clear</a>
+          {% endif %}
+        </form>
+      </div>
+
+      {% if inspections %}
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Inspection</th>
+              <th>Vehicle</th>
+              <th>Workshop</th>
+              <th>Damages</th>
+              <th class="num">Total Cost</th>
+              <th>Status</th>
+              <th>Update / Delete</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for insp in inspections %}
+            <tr>
+              <td>
+                <strong>{{ insp.inspection_id }}</strong><br />
+                <span class="hint">{{ insp.created_at }}</span>
+              </td>
+              <td>
+                {{ insp.vehicle.brand }} {{ insp.vehicle.model }} ({{ insp.vehicle.year }})<br />
+                <span class="hint">Plate: {{ insp.vehicle.plate }}</span>
+              </td>
+              <td>
+                {{ insp.workshop.name }}<br />
+                <span class="hint">{{ insp.workshop.city }}</span>
+              </td>
+              <td>
+                <ul class="damage-list">
+                  {% for d in insp.damages %}
+                    <li>
+                      <code>{{ d.part }}</code> &mdash; {{ d.type }} ({{ d.severity }}):
+                      <strong>{{ "%.2f"|format(d.cost) }}</strong>
+                    </li>
+                  {% endfor %}
+                </ul>
+              </td>
+              <td class="num"><strong>{{ "%.2f"|format(insp.total_cost) }}</strong></td>
+              <td>
+                <span class="badge badge-{{ insp.status }}">{{ insp.status }}</span>
+              </td>
+              <td>
+                <div class="inline-actions">
+                  <form class="inline-actions" method="post" action="{{ url_for('update_inspection', doc_id=insp.id) }}">
+                    <input type="hidden" name="current_city" value="{{ selected_city }}" />
+                    <select name="status" aria-label="Status for {{ insp.inspection_id }}">
+                      {% for st in valid_statuses %}
+                        <option value="{{ st }}" {% if st == insp.status %}selected{% endif %}>{{ st }}</option>
+                      {% endfor %}
+                    </select>
+                    <button type="submit" class="btn btn-primary btn-sm">Update</button>
+                  </form>
+                  <form method="post" action="{{ url_for('delete_inspection', doc_id=insp.id) }}"
+                        onsubmit="return confirm('Delete inspection {{ insp.inspection_id }}?');">
+                    <input type="hidden" name="current_city" value="{{ selected_city }}" />
+                    <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+        <p class="hint">No inspections matched the current filter.</p>
+      {% endif %}
+    </section>
+  </main>
+
+  <script>
+    function addDamageRow() {
+      const container = document.getElementById("damages-container");
+      const firstRow = container.querySelector(".damage-row");
+      const clone = firstRow.cloneNode(true);
+      clone.querySelectorAll("input").forEach((input) => {
+        if (input.name === "damage_part[]") input.value = "";
+        if (input.name === "damage_type[]") input.value = "scratch";
+        if (input.name === "damage_cost[]") input.value = "150";
+      });
+      container.appendChild(clone);
+    }
+
+    function removeDamageRow(button) {
+      const container = document.getElementById("damages-container");
+      if (container.querySelectorAll(".damage-row").length > 1) {
+        button.closest(".damage-row").remove();
+      }
+    }
+  </script>
+</body>
+</html>
